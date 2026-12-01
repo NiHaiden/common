@@ -110,6 +110,8 @@ check_tree() {
 		[[ ! -e $dest/$path ]] || fail "$flavor: excluded $path was installed"
 	done
 	[[ ! -e $dest/usr/share/kde-settings ]] || fail "$flavor: usr/share/kde-settings should have moved to etc/xdg"
+	python3 -c 'import json, sys; json.load(open(sys.argv[1]))' "$dest/usr/share/ublue-os/fastfetch.jsonc" ||
+		fail "$flavor: usr/share/ublue-os/fastfetch.jsonc is not valid JSON"
 	while IFS= read -r file; do
 		fail "$flavor: dangling symlink ${file#"$dest"/}"
 	done < <(find "$dest" -xtype l)
