@@ -21,3 +21,4 @@ usr/share/ublue-os/user-setup.hooks.d/99-privileged.sh  # calls pkexec, which KD
 etc/zsh                                         # replaces KDE Linux's /etc/zsh/zshrc (command-not-found handler, run0/sudo wrappers) and sets noglobalrcs
 usr/lib/systemd/system/incus-workaround.service # dx: SELinux label workaround in /usr/local; KDE Linux has no SELinux, no /usr/local, no incus
 usr/lib/tmpfiles.d/incus-workaround.conf        # dx: companion of incus-workaround.service
+etc/skel/.config                                # KDE Linux live-setup does `mkdir /home/live/.config/` without -p after useradd copies skel, so any skel .config fails the live session (toolbox welcome marker; dx VS Code settings)
