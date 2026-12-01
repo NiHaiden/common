@@ -84,6 +84,8 @@ See `exclude.txt` for the dropped files and the reason for each one. Overlays (s
 | `etc/bazaar/bazaar.yaml` | Comment only; uupd no longer handles background updates. |
 | `usr/lib/systemd/{system,user}-preset/89-aurora*.preset` | New. KDE Linux presets `disable *` and re-runs `preset-all` after every update. |
 | `etc/xdg/fastfetch/config.jsonc` | New. Links to `usr/share/ublue-os/fastfetch.jsonc`, so plain `fastfetch` shows Aurora's logo. The `fastfetch` alias only exists in login shells and fish, and Konsole starts non-login zsh, KDE Linux's default shell. |
+| `usr/share/ublue-os/fish/themes/Aurora.theme`, `usr/share/fish/vendor_conf.d/aurora-theme.fish` | New. Aurora fish theme with `[light]`/`[dark]`/`[unknown]` sections, in the logo colors. The snippet makes it the default in interactive shells, replacing only unset colors and fish's own defaults, so universal variables, `fish_frozen_theme.fish` and `config.fish` win. Fish 4.9 has no system themes dir, so the snippet wraps fish's private `__fish_theme_paths` to make `fish_config theme list/choose Aurora` work. `fish_config theme show` previews Aurora in default colors (the preview child runs `--no-config`); use `fish_config theme choose Aurora`. Nothing here is KDE Linux specific; it could go upstream. |
+| `usr/share/fish/vendor_functions.d/fish_prompt.fish` | Sets `fish_color_user` only if it is unset, so the theme's user color shows. |
 
 `ujust toggle-updates` and `ujust toggle-tailscale` write `/etc/systemd/system-preset/50-aurora-*.preset`, so the
 `preset-all` run after an update does not undo the user's choice.
@@ -135,6 +137,9 @@ kde-linux/test.sh
 - Excluded files are absent, and every `exclude.txt` entry still exists upstream (this catches renames when rebasing).
 - No installed text file mentions rpm-ostree, dnf, bootc, uupd or pkexec.
 - There are no dangling symlinks.
+- `Aurora.theme` has only comments, sections and `fish_*color_*` lines with hex colors, and every section sets the same
+  variables. With `fish` on the host: fish lists and loads the theme, it is the interactive default with and without
+  the `__fish_theme_paths` hook, user colors win, and the installed `.fish` files pass `fish -n`.
 - Shell scripts and the bash bodies of the ujust recipes pass `bash -n`. The justfiles must parse (when `just` is
   available).
 - Files that already exist in `DESTDIR` are left alone.

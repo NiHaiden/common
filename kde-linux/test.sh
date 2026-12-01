@@ -52,6 +52,9 @@ KEY_FILES=(
 	usr/share/icons/hicolor/scalable/apps/start-here.svg
 	usr/share/pixmaps/aurora-banner.svg
 	usr/share/pixmaps/fedora-logo-sprite.svg
+	etc/xdg/fastfetch/config.jsonc
+	usr/share/ublue-os/fish/themes/Aurora.theme
+	usr/share/fish/vendor_conf.d/aurora-theme.fish
 )
 for theme in dev.getaurora.aurora.desktop dev.getaurora.auroralight.desktop; do
 	KEY_FILES+=(
@@ -145,8 +148,69 @@ check_tree() {
 	fi
 }
 
+# Aurora.theme: comments, [light]/[dark]/[unknown] sections and `fish_*color_* [value...]` lines with hex colors
+# and set_color flags. Every section sets the same variables, so switching sections leaves no stale color.
+check_fish_theme() {
+	local dest=$1 theme=$1/usr/share/ublue-os/fish/themes/Aurora.theme line name value tok section=
+	declare -A names=()
+	while IFS= read -r line; do
+		[[ -z $line || $line == \#* ]] && continue
+		if [[ $line =~ ^\[(light|dark|unknown)\]$ ]]; then
+			section=${BASH_REMATCH[1]}
+			continue
+		fi
+		read -r name value <<<"$line"
+		[[ -n $section && $name =~ ^fish_(pager_)?color_[a-z_]+$ ]] || fail "Aurora.theme: unexpected line: $line"
+		for tok in $value; do
+			[[ $tok =~ ^(--background=)?[0-9a-f]{6}$ || $tok =~ ^--(bold|italics|underline|reverse)$ ]] ||
+				fail "Aurora.theme: invalid color '$tok' in: $line"
+		done
+		names[$section]+="$name "
+	done <"$theme"
+	[[ ${#names[@]} -eq 3 && ${names[light]} == "${names[dark]}" && ${names[unknown]} == "${names[dark]}" ]] ||
+		fail "Aurora.theme: [light], [dark] and [unknown] must set the same variables"
+
+	if ! command -v fish >/dev/null; then
+		echo "NOTE: fish not found; not loading Aurora.theme in fish" >&2
+		return
+	fi
+	# fish reads vendor_conf.d from XDG_DATA_DIRS; aurora-theme.fish finds the theme relative to itself.
+	local home=$WORK/fish-home out
+	mkdir -p "$home/.config/fish/conf.d"
+	fish_in_tree() {
+		env -i HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_DATA_HOME="$home/.local/share" \
+			XDG_DATA_DIRS="$dest/usr/share" PATH=/usr/bin:/bin TERM=dumb fish "$@" </dev/null 2>&1
+	}
+	out=$(fish_in_tree -c 'fish_config theme list')
+	grep -qx Aurora <<<"$out" || fail "fish: fish_config theme list does not list Aurora: $out"
+	for section in light dark; do
+		out=$(fish_in_tree -c "fish_config theme choose Aurora --color-theme=$section; and echo \$fish_color_command")
+		[[ $out =~ ^[0-9a-f]{6}\ --theme=Aurora$ ]] || fail "fish: theme choose Aurora --color-theme=$section: $out"
+	done
+	# Default for interactive shells, without and with fish's private __fish_theme_paths hook.
+	out=$(fish_in_tree -i -c 'echo $fish_color_command')
+	[[ $out =~ ^[0-9a-f]{6}\ --theme=Aurora$ ]] || fail "fish: Aurora is not the default theme: $out"
+	echo 'functions -e __fish_theme_paths' >"$home/.config/fish/conf.d/00-no-theme-hook.fish"
+	out=$(fish_in_tree -i -c 'echo $fish_color_command')
+	[[ $out =~ ^[0-9a-f]{6}\ --theme=Aurora$ ]] || fail "fish: Aurora is not the default theme without the hook: $out"
+	rm "$home/.config/fish/conf.d/00-no-theme-hook.fish"
+	# User colors win: a frozen theme (fish_config web UI) and universal variables.
+	echo 'set --global fish_color_command 00ff00' >"$home/.config/fish/conf.d/fish_frozen_theme.fish"
+	out=$(fish_in_tree -i -c 'echo $fish_color_command')
+	[[ $out == 00ff00 ]] || fail "fish: Aurora overrode fish_frozen_theme.fish: $out"
+	rm "$home/.config/fish/conf.d/fish_frozen_theme.fish"
+	fish_in_tree -c 'set -U fish_color_command red' >/dev/null
+	out=$(fish_in_tree -i -c 'echo $fish_color_command')
+	[[ $out == red ]] || fail "fish: Aurora overrode a universal fish_color_command: $out"
+
+	while IFS= read -r file; do
+		fish -n "$file" || fail "fish -n ${file#"$dest"/}"
+	done < <(find "$dest" -type f -name '*.fish')
+}
+
 bash "$HERE/install.sh" "$WORK/shared"
 check_tree "$WORK/shared" shared
+check_fish_theme "$WORK/shared"
 [[ ! -e $WORK/shared/usr/libexec/aurora-dx-user-vscode ]] || fail "shared: dx file installed without --dx"
 
 bash "$HERE/install.sh" "$WORK/dx" --dx

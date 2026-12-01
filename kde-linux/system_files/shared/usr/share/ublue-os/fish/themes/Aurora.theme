@@ -1,0 +1,130 @@
+# name: 'Aurora'
+# url: 'https://getaurora.dev'
+# Colors from the Aurora logo: blue 4075bf, indigo 4f5fb0, purple 6d4793, rose b64d5f, peach ffbe8f,
+# plus an aurora green for strings and the user name. [dark] and [unknown] lighten them for Breeze Dark.
+
+[light]
+# preferred_background: ffffff
+fish_color_normal 232627
+fish_color_command 3466ad
+fish_color_builtin 3466ad
+fish_color_function 3466ad
+fish_color_keyword 6d4793
+fish_color_param 4f5fb0
+fish_color_option a8582a
+fish_color_quote 1f7a5c
+fish_color_redirection b64d5f --bold
+fish_color_end a8582a
+fish_color_operator b64d5f
+fish_color_escape 1d7a82
+fish_color_error c0283f
+fish_color_comment 696d80 --italics
+fish_color_autosuggestion 8a8d99
+fish_color_valid_path --underline
+fish_color_selection ffffff --bold --background=4f5fb0
+fish_color_search_match ffffff --bold --background=6d4793
+fish_color_history_current --bold
+fish_color_cancel c0283f --reverse
+fish_color_cwd a8582a
+fish_color_cwd_root c0283f
+fish_color_user 1f7a5c
+fish_color_host 3466ad
+fish_color_host_remote a8582a
+fish_color_status c0283f
+fish_pager_color_progress ffffff --bold --background=4f5fb0
+fish_pager_color_background
+fish_pager_color_prefix 3466ad --bold --underline
+fish_pager_color_completion 232627
+fish_pager_color_description 696d80 --italics
+fish_pager_color_selected_background --background=c9d6f0
+fish_pager_color_selected_prefix 232627 --bold --underline
+fish_pager_color_selected_completion 232627 --bold
+fish_pager_color_selected_description 232627 --italics
+fish_pager_color_secondary_background
+fish_pager_color_secondary_prefix
+fish_pager_color_secondary_completion
+fish_pager_color_secondary_description
+
+[dark]
+# preferred_background: 232627
+fish_color_normal e6e8f2
+fish_color_command 6c9be0
+fish_color_builtin 6c9be0
+fish_color_function 6c9be0
+fish_color_keyword b48ad8
+fish_color_param a9b4f0
+fish_color_option ffbe8f
+fish_color_quote 7ed6b2
+fish_color_redirection e8899b --bold
+fish_color_end ffbe8f
+fish_color_operator e8899b
+fish_color_escape 6fd3d3
+fish_color_error ff6b81
+fish_color_comment 8c90a8 --italics
+fish_color_autosuggestion 7a7f96
+fish_color_valid_path --underline
+fish_color_selection ffffff --bold --background=4f5fb0
+fish_color_search_match ffffff --bold --background=6d4793
+fish_color_history_current --bold
+fish_color_cancel ff6b81 --reverse
+fish_color_cwd ffbe8f
+fish_color_cwd_root ff6b81
+fish_color_user 7ed6b2
+fish_color_host 6c9be0
+fish_color_host_remote ffbe8f
+fish_color_status ff6b81
+fish_pager_color_progress ffffff --bold --background=4f5fb0
+fish_pager_color_background
+fish_pager_color_prefix ffbe8f --bold --underline
+fish_pager_color_completion e6e8f2
+fish_pager_color_description 9aa0bd --italics
+fish_pager_color_selected_background --background=4075bf
+fish_pager_color_selected_prefix ffffff --bold --underline
+fish_pager_color_selected_completion ffffff --bold
+fish_pager_color_selected_description ffffff --italics
+fish_pager_color_secondary_background
+fish_pager_color_secondary_prefix
+fish_pager_color_secondary_completion
+fish_pager_color_secondary_description
+
+[unknown]
+# preferred_background: 232627
+fish_color_normal e6e8f2
+fish_color_command 6c9be0
+fish_color_builtin 6c9be0
+fish_color_function 6c9be0
+fish_color_keyword b48ad8
+fish_color_param a9b4f0
+fish_color_option ffbe8f
+fish_color_quote 7ed6b2
+fish_color_redirection e8899b --bold
+fish_color_end ffbe8f
+fish_color_operator e8899b
+fish_color_escape 6fd3d3
+fish_color_error ff6b81
+fish_color_comment 8c90a8 --italics
+fish_color_autosuggestion 7a7f96
+fish_color_valid_path --underline
+fish_color_selection ffffff --bold --background=4f5fb0
+fish_color_search_match ffffff --bold --background=6d4793
+fish_color_history_current --bold
+fish_color_cancel ff6b81 --reverse
+fish_color_cwd ffbe8f
+fish_color_cwd_root ff6b81
+fish_color_user 7ed6b2
+fish_color_host 6c9be0
+fish_color_host_remote ffbe8f
+fish_color_status ff6b81
+fish_pager_color_progress ffffff --bold --background=4f5fb0
+fish_pager_color_background
+fish_pager_color_prefix ffbe8f --bold --underline
+fish_pager_color_completion e6e8f2
+fish_pager_color_description 9aa0bd --italics
+fish_pager_color_selected_background --background=4075bf
+fish_pager_color_selected_prefix ffffff --bold --underline
+fish_pager_color_selected_completion ffffff --bold
+fish_pager_color_selected_description ffffff --italics
+fish_pager_color_secondary_background
+fish_pager_color_secondary_prefix
+fish_pager_color_secondary_completion
+fish_pager_color_secondary_description
