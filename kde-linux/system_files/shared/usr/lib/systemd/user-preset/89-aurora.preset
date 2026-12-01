@@ -1,0 +1,2 @@
+# see /usr/share/ublue-os/user-setup.hooks.d
+enable ublue-user-setup.service

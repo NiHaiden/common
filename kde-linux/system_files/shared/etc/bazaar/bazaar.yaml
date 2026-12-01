@@ -1,0 +1,8 @@
+yaml-blocklist-paths:
+  - /run/host/etc/bazaar/blocklist.yaml
+
+curated-config-paths:
+  - /run/host/etc/bazaar/curated.yaml
+
+# KDE Linux updates Flatpaks through Discover
+hide-auto-update-options: true

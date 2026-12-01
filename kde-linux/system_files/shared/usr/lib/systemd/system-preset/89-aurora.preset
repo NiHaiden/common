@@ -1,0 +1,4 @@
+# KDE Linux disables every unit without an enable line (99-kde-linux-disable.preset) and re-runs preset-all after updates.
+enable aurora-groups.service
+enable flatpak-preinstall.service
+enable ublue-system-setup.service
