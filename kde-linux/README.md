@@ -83,6 +83,7 @@ See `exclude.txt` for the dropped files and the reason for each one. Overlays (s
 | `usr/share/applications/dev.getaurora.boot-to-windows.desktop` | Runs the script without pkexec; the script elevates with `sudo` (run0). |
 | `etc/bazaar/bazaar.yaml` | Comment only; uupd no longer handles background updates. |
 | `usr/lib/systemd/{system,user}-preset/89-aurora*.preset` | New. KDE Linux presets `disable *` and re-runs `preset-all` after every update. |
+| `etc/xdg/fastfetch/config.jsonc` | New. Links to `usr/share/ublue-os/fastfetch.jsonc`, so plain `fastfetch` shows Aurora's logo. The `fastfetch` alias only exists in login shells and fish, and Konsole starts non-login zsh, KDE Linux's default shell. |
 
 `ujust toggle-updates` and `ujust toggle-tailscale` write `/etc/systemd/system-preset/50-aurora-*.preset`, so the
 `preset-all` run after an update does not undo the user's choice.
