@@ -1,0 +1,23 @@
+# Paths from system_files/shared and system_files/dx that install.sh does NOT install on KDE Linux.
+# One path per line, relative to the tree root (e.g. usr/bin/foo); a directory excludes everything below it.
+# Everything after '#' is the reason. Files replaced by kde-linux/system_files are overlays, not excludes.
+
+usr/lib/uupd                                    # uupd is not used; KDE Linux updates with systemd-sysupdate (updatectl/Discover)
+usr/bin/ublue-rollback-helper                   # bootc/rpm-ostree rebase helper; replaced by `ujust rollback-helper` (bootctl)
+etc/containers/registries.d/ublue-os.yaml       # signature policy for ghcr.io/ublue-os bootc images; KDE Linux boots no OCI image
+usr/lib/pki/containers/ublue-os.pub             # key for the ublue-os bootc image signature policy above
+usr/lib/pki/containers/ublue-os-backup.pub      # key for the ublue-os bootc image signature policy above
+usr/share/containers/policy.json                # bootc image signature policy; also points at Fedora /etc/pki/rpm-gpg keys
+usr/lib/systemd/system/dconf-update.service     # rpm-ostree dconf workaround; KDE Linux ships no system dconf database
+usr/share/plasma/shells/org.kde.plasma.desktop/contents/updates/90-aurora-ptyxis-to-konsole.js  # Fedora Aurora migration only; KDE Linux never shipped ptyxis
+usr/share/ublue-os/just/changelog.just          # rpm changelog recipes (rpm-ostree db diff, Fedora-image release notes); import dropped in 00-entry.just
+usr/share/ublue-os/just/anticheat.just          # EAC check assumes Fedora shim/MOK/ESP layout and fixes via rpm-ostree kargs; KDE Linux kargs are baked into the signed UKI
+usr/bin/ublue-privileged-setup                  # pkexec is removed on KDE Linux; Firefox hook moved to system-setup.hooks.d/99-flatpaks.sh
+usr/share/polkit-1/actions/org.ublue.privileged.user.setup.policy  # pkexec action for ublue-privileged-setup (dropped above)
+usr/share/polkit-1/rules.d/20-privileged-ruser.rules               # pkexec rule for ublue-privileged-setup (dropped above)
+usr/share/polkit-1/rules.d/20-privileged-user-setup.rules          # pkexec rule for ublue-privileged-setup (dropped above)
+usr/share/ublue-os/privileged-setup.hooks.d     # only ran through pkexec; tailscale is not shipped, Firefox hook moved to system-setup.hooks.d
+usr/share/ublue-os/user-setup.hooks.d/99-privileged.sh  # calls pkexec, which KDE Linux removes
+etc/zsh                                         # replaces KDE Linux's /etc/zsh/zshrc (command-not-found handler, run0/sudo wrappers) and sets noglobalrcs
+usr/lib/systemd/system/incus-workaround.service # dx: SELinux label workaround in /usr/local; KDE Linux has no SELinux, no /usr/local, no incus
+usr/lib/tmpfiles.d/incus-workaround.conf        # dx: companion of incus-workaround.service
